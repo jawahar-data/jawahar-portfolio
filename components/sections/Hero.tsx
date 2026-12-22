@@ -48,11 +48,11 @@ export default function Hero() {
           <div className="relative p-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] shadow-lg">
             <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full overflow-hidden bg-[var(--bg-surface)]">
               <Image
-                src="/images/profile-v4.png"
+                src="/images/profile-v5.jpg"
                 alt={profile.name}
                 fill
                 sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, 192px"
-                className="object-cover object-[center_28%]"
+                className="object-cover object-[center_20%]"
                 priority
               />
             </div>
