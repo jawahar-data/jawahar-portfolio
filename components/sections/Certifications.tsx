@@ -6,18 +6,19 @@ import { certifications } from "@/data/certifications";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const DISPLAY_IDS = [
+  "databricks-de",
   "cs50-sql",
   "google-cloud-da",
   "ibm-python-de",
   "ibm-python-ds",
-  "aws-cloud-practitioner",
   "ibm-intro-de",
+  "aws-cloud-practitioner",
   "nptel-computer-arch",
   "mongodb-basics",
-  "eduskills-da-internship",
 ];
 
 const issuerLogos: Record<string, string> = {
+  "Databricks": "https://www.google.com/s2/favicons?domain=databricks.com&sz=128",
   "Harvard University": "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg",
   "Google": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg",
   "IBM": "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
@@ -40,7 +41,7 @@ export default function Certifications() {
         <SectionHeader
           label="Verified Credentials"
           title="Certifications &amp; Training"
-          subtitle="Rigorous coursework in database systems, cloud analytics, and distributed data architectures."
+          subtitle="Rigorous coursework in database systems, Databricks, cloud analytics, and distributed data architectures."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-6">

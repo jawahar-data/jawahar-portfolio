@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Briefcase, Award, CheckCircle2, X } from "lucide-react";
+import { GitHubIcon } from "@/components/ui/Icons";
 import { experiences } from "@/data/experience";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -19,7 +20,7 @@ export default function Experience() {
         <SectionHeader
           label="Professional Experience"
           title="Internships &amp; Industry Training"
-          subtitle="Structured cloud analytics and AI programmes with Google Cloud, AICTE, and EduSkills."
+          subtitle="Data engineering internship capstone and structured cloud &amp; AI programmes with YuvaIntern, Google Cloud, AICTE, and EduSkills."
         />
 
         <div className="flex flex-col gap-6 mt-6">
@@ -93,23 +94,41 @@ export default function Experience() {
                   ))}
                 </div>
 
-                {/* Footer with Credential ID */}
+                {/* Footer with Credential ID / Source Code */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] mt-auto">
                   {exp.certificateId ? (
                     <span className="text-xs font-mono text-[var(--text-muted)]">
                       Credential ID: <span className="text-[var(--text-primary)] font-medium">{exp.certificateId}</span>
                     </span>
+                  ) : exp.repoUrl ? (
+                    <span className="text-xs font-mono text-[var(--text-muted)]">
+                      Open Source Capstone Repository
+                    </span>
                   ) : <div />}
 
-                  {exp.certificateImage && (
-                    <button
-                      onClick={() => setSelectedCert(exp.certificateImage!)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all cursor-pointer shadow-2xs"
-                    >
-                      <Award size={13} />
-                      View Certificate
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {exp.repoUrl && (
+                      <a
+                        href={exp.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all shadow-2xs"
+                      >
+                        <GitHubIcon size={13} />
+                        View Code
+                      </a>
+                    )}
+
+                    {exp.certificateImage && (
+                      <button
+                        onClick={() => setSelectedCert(exp.certificateImage!)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all cursor-pointer shadow-2xs"
+                      >
+                        <Award size={13} />
+                        View Certificate
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -9,18 +9,20 @@ import {
   Database,
   Mail,
   Award,
+  Code2,
+  ExternalLink,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { profile } from "@/data/profile";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const focusAreas = [
-  "ETL & Data Pipelines",
-  "Real-Time Stream Ingestion",
-  "Cloud Lakehouses (S3 & Athena)",
-  "Data Quality & Schema Validation",
-  "Distributed PySpark Batch Jobs",
-  "FastAPI Serving Layers",
+  "ETL / ELT Pipelines",
+  "Real-Time Ingestion (Kafka)",
+  "PySpark & Parquet Lakehouses",
+  "Data Quality & Pytest Validation",
+  "Airflow & dbt Orchestration",
+  "FastAPI & Streamlit Serving",
 ];
 
 export default function About() {
@@ -115,6 +117,7 @@ export default function About() {
                   { icon: <Calendar size={14} />, label: "Timeline", value: education.period },
                   { icon: <MapPin size={14} />, label: "Location", value: profile.location },
                   { icon: <Database size={14} />, label: "Specialization", value: education.focus },
+                  { icon: <Code2 size={14} />, label: "Problem Solving", value: `LeetCode · ${profile.leetcodeStats}` },
                 ].map((row) => (
                   <div key={row.label} className="flex items-start gap-2.5 text-xs">
                     <div className="w-6 h-6 rounded flex items-center justify-center shrink-0 bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)]">
@@ -142,12 +145,12 @@ export default function About() {
                   {profile.email}
                 </a>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   <a
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium bg-[#0A66C2] text-white hover:opacity-90 transition-opacity"
+                    className="flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-medium bg-[#0A66C2] text-white hover:opacity-90 transition-opacity"
                   >
                     <LinkedInIcon size={13} />
                     LinkedIn
@@ -157,10 +160,20 @@ export default function About() {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors"
+                    className="flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors"
                   >
                     <GitHubIcon size={13} />
                     GitHub
+                  </a>
+
+                  <a
+                    href={profile.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors"
+                  >
+                    <ExternalLink size={12} />
+                    LeetCode
                   </a>
                 </div>
               </div>

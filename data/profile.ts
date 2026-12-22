@@ -4,11 +4,13 @@ export const profile = {
   subheadline: "I build data systems that move, transform, and deliver — from raw ingestion to insight.",
   statusBadge: "Actively Seeking Data Engineering Internship",
   summary:
-    "I'm a third-year B.Tech student specialising in Artificial Intelligence and Data Science — but my real obsession is what happens before the model: the pipeline. I spend most of my time designing systems that move data reliably from one place to another, transform it cleanly, and serve it fast. That curiosity has led me to build a complete e-commerce ELT pipeline with Kafka, PySpark, Airflow, and dbt; a FastAPI-backed 3D asset delivery system with thread-safe caching; and an NLP-powered agricultural assistant that shipped to a national hackathon. I hold certifications from Google Cloud, IBM, and AWS — not as trophies, but as proof that I'm always studying what's next. I'm now looking for an internship team that values clean architecture, asks hard data questions, and won't mind someone who reads Apache docs for fun.",
+    "Data Engineering student who builds and ships production-style pipelines rather than just studying them. My flagship project, FlowMatrix, combines a Kafka-to-dbt pipeline with an AWS data lake (S3, Athena), Terraform-provisioned infrastructure, CI-checked SQL transformations, and a live Streamlit dashboard. During my Data Engineering internship at YuvaIntern, I also built an idempotent Bronze → Silver → Gold PySpark & Airflow pipeline for hourly air-quality feeds across 20 Indian cities. Comfortable across ingestion (Kafka), transformation (PySpark, dbt, SQL), orchestration (Airflow), validation (Great Expectations, pytest), and serving (FastAPI, Streamlit). Certified across Databricks, Harvard (CS50), IBM, Google Cloud, and NPTEL. Targeting a Data Engineering internship where pipeline reliability and clean data modeling matter as much as shipping fast.",
   location: "Trichy, Tamil Nadu, India",
   email: "j26219096@gmail.com",
   linkedin: "https://www.linkedin.com/in/jawahar-r-2114a932b",
   github: "https://github.com/jawahar-data",
+  leetcode: "https://leetcode.com/u/kIIyfJWHR2",
+  leetcodeStats: "130+ problems solved (Python, MySQL) · 88% acceptance rate",
   resumePath: "/Jawahar_R_Resume.pdf",
   education: {
     degree: "B.Tech — Artificial Intelligence & Data Science",

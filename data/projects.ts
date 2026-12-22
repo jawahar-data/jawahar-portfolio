@@ -31,9 +31,9 @@ export const projects: Project[] = [
     description: [
       "Designed and implemented a complete ELT pipeline modeled on e-commerce order workflows, covering stream ingestion, distributed transformation, analytics engineering, orchestration, and data quality validation.",
       "Built a Kafka stream ingestion layer with consumer groups; wrote PySpark jobs to clean, deduplicate, and schema-validate raw event records before loading.",
-      "Orchestrated a 6-task Apache Airflow DAG and structured 7 dbt models to produce analytics-ready tables in a Neon serverless PostgreSQL warehouse.",
+      "Orchestrated a 6-task Apache Airflow DAG with retry logic and structured 7 dbt models to produce analytics-ready tables in a Neon serverless PostgreSQL warehouse.",
       "Enforced 34 automated Great Expectations data-quality tests (100% pass rate); processed 1,247 streaming events in a verified full-pipeline test run with end-to-end runtime under 2 minutes.",
-      "Extended the pipeline into an AWS data lake over 99,441 Olist orders: S3 bucket provisioned with Terraform (private, versioned, encrypted) with Bronze (raw CSV), Silver (typed Parquet), and Gold (pre-aggregated) layers built by idempotent Athena SQL.",
+      "Extended the pipeline into an AWS data lake over 99,441 Olist orders: S3 bucket provisioned with Terraform (private, versioned, encrypted) with Bronze (raw CSV), Silver (typed Parquet), and Gold (pre-aggregated) layers built by idempotent Athena SQL; order counts reconcile across Bronze and Silver, and GitHub Actions validates on every push.",
       "Cut data scanned for a revenue-by-state query from ~17.6 MB on raw CSVs to under 1 KB on a Gold table; pointed the live Streamlit dashboard at the Gold layer through a least-privilege, read-only IAM identity.",
     ],
     techStack: [
