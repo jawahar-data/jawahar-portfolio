@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Database, Layers, Cpu, Wrench, BookOpen, Cloud, Server } from "lucide-react";
+import { Code2, Database, Cpu, Wrench, BookOpen, Cloud, Server } from "lucide-react";
+import { LeetCodeIcon } from "@/components/ui/Icons";
 import { skillGroups } from "@/data/skills";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -11,6 +12,7 @@ const iconMap: Record<string, React.ReactNode> = {
   code: <Code2 size={16} />,
   cpu: <Cpu size={16} />,
   tool: <Wrench size={16} />,
+  leetcode: <LeetCodeIcon size={16} className="text-[#FFA116]" />,
   book: <BookOpen size={16} />,
 };
 

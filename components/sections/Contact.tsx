@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, MapPin, Download, Check, Copy } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { GitHubIcon, LinkedInIcon, LeetCodeIcon } from "@/components/ui/Icons";
 import { profile } from "@/data/profile";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useState } from "react";
@@ -59,7 +59,7 @@ export default function Contact() {
             </div>
 
             {/* Secondary Action Row */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
               <a
                 href={profile.linkedin}
                 target="_blank"
@@ -78,6 +78,16 @@ export default function Contact() {
               >
                 <GitHubIcon size={13} />
                 GitHub
+              </a>
+
+              <a
+                href={profile.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg font-medium text-xs border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors shadow-2xs"
+              >
+                <LeetCodeIcon size={13} className="text-[#FFA116]" />
+                LeetCode
               </a>
 
               <a

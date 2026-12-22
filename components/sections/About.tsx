@@ -9,10 +9,8 @@ import {
   Database,
   Mail,
   Award,
-  Code2,
-  ExternalLink,
 } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { GitHubIcon, LinkedInIcon, LeetCodeIcon } from "@/components/ui/Icons";
 import { profile } from "@/data/profile";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -117,7 +115,7 @@ export default function About() {
                   { icon: <Calendar size={14} />, label: "Timeline", value: education.period },
                   { icon: <MapPin size={14} />, label: "Location", value: profile.location },
                   { icon: <Database size={14} />, label: "Specialization", value: education.focus },
-                  { icon: <Code2 size={14} />, label: "Problem Solving", value: `LeetCode · ${profile.leetcodeStats}` },
+                  { icon: <LeetCodeIcon size={14} className="text-[#FFA116]" />, label: "Problem Solving", value: `LeetCode · ${profile.leetcodeStats}` },
                 ].map((row) => (
                   <div key={row.label} className="flex items-start gap-2.5 text-xs">
                     <div className="w-6 h-6 rounded flex items-center justify-center shrink-0 bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)]">
@@ -172,7 +170,7 @@ export default function About() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors"
                   >
-                    <ExternalLink size={12} />
+                    <LeetCodeIcon size={13} className="text-[#FFA116]" />
                     LeetCode
                   </a>
                 </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { GitHubIcon, LinkedInIcon, LeetCodeIcon } from "@/components/ui/Icons";
 import { profile } from "@/data/profile";
 
 export default function Footer() {
@@ -42,6 +42,15 @@ export default function Footer() {
             className="text-[var(--text-muted)] hover:text-[#0A66C2] transition-colors"
           >
             <LinkedInIcon size={15} />
+          </a>
+          <a
+            href={profile.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LeetCode"
+            className="text-[var(--text-muted)] hover:text-[#FFA116] transition-colors"
+          >
+            <LeetCodeIcon size={15} />
           </a>
         </div>
       </div>

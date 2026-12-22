@@ -67,7 +67,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Problem Solving & Tools",
-    icon: "tool",
+    icon: "leetcode",
     badge: "130+ LeetCode",
     skills: [
       "LeetCode (130+ Solved · 88% Acceptance)",
