@@ -38,21 +38,22 @@ export default function Hero() {
           <span className="font-semibold text-[var(--text-primary)]">{profile.statusBadge}</span>
         </motion.div>
 
-        {/* Profile Avatar — Enhanced & Prominent */}
+        {/* Profile Showcase Card — Full Uncropped Graphic */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.45, delay: 0.1 }}
-          className="relative mb-6"
+          className="relative mb-7 w-full max-w-md sm:max-w-lg"
         >
-          <div className="relative p-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] shadow-lg">
-            <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full overflow-hidden bg-[var(--bg-surface)]">
+          <div className="relative p-1.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] shadow-lg">
+            <div className="relative w-full rounded-xl overflow-hidden bg-[var(--bg-surface)]">
               <Image
-                src="/images/profile-v5.jpg"
-                alt={profile.name}
-                fill
-                sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, 192px"
-                className="object-cover object-[center_20%]"
+                src="/images/profile-v6.webp"
+                alt={`${profile.name} — Data Engineer`}
+                width={1200}
+                height={1060}
+                sizes="(max-width: 640px) 92vw, 512px"
+                className="w-full h-auto block"
                 priority
               />
             </div>
