@@ -19,10 +19,12 @@ const DISPLAY_IDS = [
 
 const issuerLogos: Record<string, string> = {
   "Databricks": "https://www.google.com/s2/favicons?domain=databricks.com&sz=128",
-  "Harvard University": "https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg",
+  "Harvard University": "/images/logos/harvard.png",
   "Google": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg",
   "IBM": "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
   "Amazon Web Services (AWS)": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+  "NPTEL": "/images/logos/nptel.png",
+  "MongoDB": "/images/logos/mongodb.png",
   "EduSkills Foundation®": "https://www.google.com/s2/favicons?domain=eduskillsfoundation.org&sz=128",
 };
 
@@ -59,11 +61,11 @@ export default function Certifications() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-2.5 mb-2.5">
-                    <div className="w-8 h-8 rounded-md bg-white flex items-center justify-center p-1 border border-[var(--border)] shrink-0 shadow-2xs">
+                    <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center p-1.5 border border-[var(--border)] shrink-0 shadow-2xs">
                       {logo ? (
-                        <img src={logo} alt={cert.issuer} className="w-5 h-5 object-contain" />
+                        <img src={logo} alt={cert.issuer} className="w-full h-full object-contain" />
                       ) : (
-                        <Award size={16} className="text-slate-700" />
+                        <Award size={20} className="text-slate-700" />
                       )}
                     </div>
                     <span className="text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1">

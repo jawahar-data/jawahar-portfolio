@@ -32,6 +32,7 @@ export const experiences: ExperienceItem[] = [
     ],
     badge: "Capstone Pipeline",
     repoUrl: "https://github.com/jawahar-data/data-pipe-line",
+    logos: ["/images/logos/yuvaintern.png"],
   },
   {
     id: "data-analytics-internship",

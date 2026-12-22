@@ -39,9 +39,9 @@ export default function Experience() {
                   exp.logos.map((logo, idx) => (
                     <div
                       key={idx}
-                      className="w-11 h-11 rounded-lg bg-white flex items-center justify-center p-2 border border-[var(--border)] shadow-2xs"
+                      className="w-12 h-12 rounded-lg bg-white flex items-center justify-center p-1.5 border border-[var(--border)] shadow-2xs"
                     >
-                      <img src={logo} alt="Company Logo" className="w-6 h-6 object-contain" />
+                      <img src={logo} alt={`${exp.organization} logo`} className="w-full h-full object-contain" />
                     </div>
                   ))
                 ) : (
