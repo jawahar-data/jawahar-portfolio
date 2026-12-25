@@ -1,23 +1,106 @@
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectScreenshot {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   id: string;
   title: string;
+  category?: string;
   tagline: string;
   organization: string;
   period: string;
   shortDescription: string;
   description: string[];
   disclaimer?: string;
+  provenanceNote?: string;
+  metrics?: ProjectMetric[];
+  screenshots?: ProjectScreenshot[];
   techStack: string[];
   repoUrl?: string;
   liveUrl?: string;
   youtubeId?: string;
   videoTitle?: string;
   architectureImage?: string;
+  hasInteractiveDiagram?: boolean;
   badge?: string;
   statusBadge?: string;
 }
 
 export const projects: Project[] = [
+  {
+    id: "supply-pulse",
+    title: "SupplyPulse — Supply Chain Disruption Intelligence Platform",
+    category: "Data Engineering / Cloud / Streaming Analytics",
+    tagline:
+      "End-to-end Bronze/Silver/Gold (Medallion) platform detecting India/APAC automotive electronics supply-chain disruptions using live weather data and simulated operational telemetry, deployed 100% on AWS.",
+    organization: "Open Source · AWS Cloud",
+    period: "Data Engineering / Cloud / Streaming Analytics",
+    badge: "Data Engineering / Cloud / Streaming Analytics",
+    statusBadge: "100% Deployed on AWS",
+    shortDescription:
+      "End-to-end Bronze/Silver/Gold (Medallion) platform detecting India/APAC automotive electronics supply-chain disruptions using live weather data and simulated operational telemetry, deployed 100% on AWS.",
+    description: [
+      "Built an end-to-end Medallion (Bronze/Silver/Gold) pipeline across 10 India/APAC logistics hubs combining live Open-Meteo weather with deterministic simulated automotive-electronics events validated against 7 versioned JSON Schema contracts.",
+      "Implemented PySpark 3.5.5 processing with checkpoint recovery, hub geospatial enrichment, Dead-Letter Queue routing, and idempotent PostgreSQL 16 upserts — gated by Great Expectations 1.25.0 blocking vs. warning data-quality checks before publishing Gold data.",
+      "Modeled a star schema and deterministic 0–100 explainable disruption-risk score in dbt (dbt-core 1.12.8) (102 passing builds/tests, 0 warnings), including a critical_supplier_escalation override so halted Tier-1 supplier hubs (e.g., Tokyo HUB-TYO) are never masked by composite-score dilution.",
+      "Orchestrated 7 Apache Airflow 2.10.5 DAGs (LocalExecutor, retry callbacks, single-slot Spark pool) and deployed keyless on AWS EC2 (m7i-flex.large) + S3 using an IAM Instance Role (IMDSv2 hop limit 2), Caddy Let's Encrypt HTTPS, and a read-only Streamlit dashboard, backed by GitHub Actions CI.",
+    ],
+    metrics: [
+      { value: "10", label: "India/APAC Hubs" },
+      { value: "7", label: "Airflow DAGs" },
+      { value: "102", label: "dbt Builds/Tests (0 warn)" },
+      { value: "~1m 46s", label: "E2E AWS Run" },
+      { value: "~6.2s", label: "S3 SHA-256 Archive" },
+      { value: "2.2 / 7.6 GiB", label: "RAM Footprint" },
+    ],
+    provenanceNote:
+      "Real live weather observations from Open-Meteo paired with deterministic simulated supply-chain operational events (data_origin and is_simulated_outcome tracked end-to-end).",
+    screenshots: [
+      {
+        label: "Executive Overview",
+        url: "https://raw.githubusercontent.com/jawahar-data/supply-plus/main/docs/screenshots/01_executive_overview.png",
+      },
+      {
+        label: "India/APAC Risk Map",
+        url: "https://raw.githubusercontent.com/jawahar-data/supply-plus/main/docs/screenshots/02_india_apac_risk_map.png",
+      },
+      {
+        label: "Shipment & Inventory",
+        url: "https://raw.githubusercontent.com/jawahar-data/supply-plus/main/docs/screenshots/03_shipment_inventory.png",
+      },
+      {
+        label: "Pipeline Health & DQ",
+        url: "https://raw.githubusercontent.com/jawahar-data/supply-plus/main/docs/screenshots/04_pipeline_health_dq.png",
+      },
+      {
+        label: "Risk Explainability",
+        url: "https://raw.githubusercontent.com/jawahar-data/supply-plus/main/docs/screenshots/05_risk_explainability.png",
+      },
+    ],
+    techStack: [
+      "Python",
+      "Apache Kafka (KRaft)",
+      "PySpark",
+      "Great Expectations",
+      "dbt",
+      "PostgreSQL",
+      "Apache Airflow",
+      "Streamlit",
+      "Docker Compose",
+      "AWS (EC2, S3, IAM)",
+      "Caddy",
+      "GitHub Actions",
+    ],
+    repoUrl: "https://github.com/jawahar-data/supply-plus",
+    liveUrl: "https://13-236-161-37.sslip.io",
+    hasInteractiveDiagram: true,
+  },
   {
     id: "flow-matrix",
     title: "FlowMatrix: End-to-End E-Commerce ELT Pipeline",
