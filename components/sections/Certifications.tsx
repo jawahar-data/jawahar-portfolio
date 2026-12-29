@@ -19,8 +19,8 @@ const MORE_IDS = [
   "ibm-python-de",
   "ibm-python-ds",
   "ibm-intro-de",
+  "ibm-skillsbuild-python",
   "mongodb-basics",
-  "topengineers-ds-python",
   "coursera-excel",
 ];
 
@@ -29,9 +29,11 @@ const issuerLogos: Record<string, string> = {
   "Harvard University": "/images/logos/harvard.png",
   "Google": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg",
   "IBM": "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
+  "IBM SkillsBuild": "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
   "Amazon Web Services (AWS)": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
   "NPTEL": "/images/logos/nptel.png",
   "MongoDB": "/images/logos/mongodb.png",
+  "Coursera": "/images/logos/coursera.png",
   "EduSkills Foundation®": "https://www.google.com/s2/favicons?domain=eduskillsfoundation.org&sz=128",
 };
 

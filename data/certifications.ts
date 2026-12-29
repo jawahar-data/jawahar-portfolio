@@ -103,12 +103,12 @@ export const certifications: Certification[] = [
     certificateId: "414f8b186f0e50891f26",
   },
   {
-    id: "topengineers-ds-python",
-    name: "Data Science with Python Workshop",
-    issuer: "Topengineers",
-    date: "Jun 2026",
+    id: "ibm-skillsbuild-python",
+    name: "Python for Programmers",
+    issuer: "IBM SkillsBuild",
+    date: "Mar 2026",
     verificationUrl: null,
-    certificateId: "TOP 2026 309",
+    certificateId: "URL-806B8D9B07FD",
   },
   {
     id: "coursera-excel",
