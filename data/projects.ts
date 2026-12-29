@@ -48,8 +48,8 @@ export const projects: Project[] = [
     description: [
       "Built an end-to-end Medallion (Bronze/Silver/Gold) pipeline across 10 India/APAC logistics hubs combining live Open-Meteo weather with deterministic simulated automotive-electronics events validated against 7 versioned JSON Schema contracts.",
       "Implemented PySpark 3.5.5 processing with checkpoint recovery, hub geospatial enrichment, Dead-Letter Queue routing, and idempotent PostgreSQL 16 upserts — gated by Great Expectations 1.25.0 blocking vs. warning data-quality checks before publishing Gold data.",
-      "Modeled a star schema and deterministic 0–100 explainable disruption-risk score in dbt (dbt-core 1.12.8) (102 passing builds/tests, 0 warnings), including a critical_supplier_escalation override so halted Tier-1 supplier hubs (e.g., Tokyo HUB-TYO) are never masked by composite-score dilution.",
-      "Orchestrated 7 Apache Airflow 2.10.5 DAGs (LocalExecutor, retry callbacks, single-slot Spark pool) and deployed keyless on AWS EC2 (m7i-flex.large) + S3 using an IAM Instance Role (IMDSv2 hop limit 2), Caddy Let's Encrypt HTTPS, and a read-only Streamlit dashboard, backed by GitHub Actions CI.",
+      "Modeled an 8-table Gold star schema and deterministic 0–100 explainable disruption-risk score in dbt (dbt-core 1.12.8) (102 passing builds/tests, 0 warnings), including a critical_supplier_escalation override so halted Tier-1 supplier hubs (e.g., Tokyo HUB-TYO) are never masked by composite-score dilution.",
+      "Orchestrated 7 Apache Airflow 2.10.5 DAGs (LocalExecutor, retry callbacks, single-slot Spark pool) and deployed keyless on AWS EC2 (m7i-flex.large) + a Hive-partitioned Parquet archive in S3 using an IAM Instance Role (IMDSv2 hop limit 2) verified by SHA-256 manifests, Caddy Let's Encrypt HTTPS, and a read-only Streamlit dashboard, backed by GitHub Actions CI.",
     ],
     metrics: [
       { value: "10", label: "India/APAC Hubs" },

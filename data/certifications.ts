@@ -9,6 +9,14 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    id: "cs50-python",
+    name: "CS50's Introduction to Programming with Python",
+    issuer: "Harvard University",
+    date: "2026",
+    verificationUrl: "https://cs50.harvard.edu/certificates/548fea13-17ea-4505-ab7d-48933e9e0077",
+    certificateId: "548fea13-17ea-4505-ab7d-48933e9e0077",
+  },
+  {
     id: "databricks-de",
     name: "Get Started with Databricks for Data Engineering",
     issuer: "Databricks",

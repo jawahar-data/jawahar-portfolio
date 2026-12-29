@@ -6,8 +6,9 @@ import { certifications } from "@/data/certifications";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const DISPLAY_IDS = [
-  "databricks-de",
+  "cs50-python",
   "cs50-sql",
+  "databricks-de",
   "google-cloud-da",
   "ibm-python-de",
   "ibm-python-ds",
@@ -15,6 +16,8 @@ const DISPLAY_IDS = [
   "aws-cloud-practitioner",
   "nptel-computer-arch",
   "mongodb-basics",
+  "eduskills-da-internship",
+  "aiml-internship",
 ];
 
 const issuerLogos: Record<string, string> = {

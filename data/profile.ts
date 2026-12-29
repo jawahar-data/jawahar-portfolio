@@ -4,7 +4,7 @@ export const profile = {
   subheadline: "I build data systems that move, transform, and deliver — from raw ingestion to insight.",
   statusBadge: "Actively Seeking Data Engineering Internship",
   summary:
-    "Data Engineering student who builds and ships production-style pipelines rather than just studying them. My flagship project, FlowMatrix, combines a Kafka-to-dbt pipeline with an AWS data lake (S3, Athena), Terraform-provisioned infrastructure, CI-checked SQL transformations, and a live Streamlit dashboard. During my Data Engineering internship at YuvaIntern, I also built an idempotent Bronze → Silver → Gold PySpark & Airflow pipeline for hourly air-quality feeds across 20 Indian cities. Comfortable across ingestion (Kafka), transformation (PySpark, dbt, SQL), orchestration (Airflow), validation (Great Expectations, pytest), and serving (FastAPI, Streamlit). Certified across Databricks, Harvard (CS50), IBM, Google Cloud, and NPTEL. Targeting a Data Engineering internship where pipeline reliability and clean data modeling matter as much as shipping fast.",
+    "Data Engineering student who builds and ships production-style pipelines rather than just studying them: SupplyPulse (Kafka, PySpark, dbt, Airflow on AWS EC2), FlowMatrix (AWS data lake with Terraform and CI), and a six-week data engineering internship capstone. Certified across Harvard (CS50), Databricks, IBM, Google Cloud, and NPTEL. Targeting a Data Engineering internship where pipeline reliability and clean data modeling matter as much as shipping fast.",
   location: "Trichy, Tamil Nadu, India",
   email: "j26219096@gmail.com",
   linkedin: "https://www.linkedin.com/in/jawahar-r-2114a932b",

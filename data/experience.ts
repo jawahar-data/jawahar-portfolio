@@ -16,6 +16,25 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
+    id: "cognifyz-de",
+    role: "Data Engineering Intern",
+    organization: "Cognifyz IT Solutions Pvt. Ltd.",
+    period: "Sep – Oct 2026 (09/09/2026 – 09/10/2026)",
+    type: "internship",
+    programmeType: "Internship Completion Certificate · Issued 28/12/2026",
+    description:
+      "Served as a Data Engineering Intern with Cognifyz IT Solutions Pvt. Ltd. from 09/09/2026 to 09/10/2026, completing assigned data engineering tasks with consistent attention to detail and coordination.",
+    highlights: [
+      "Worked as a Data Engineering Intern from 09/09/2026 to 09/10/2026",
+      "Completed assigned data engineering tasks with coordination, sincerity, and attention to detail",
+      "Issued Internship Completion Certificate on 28/12/2026 (Intern ID: CTI/A1/C415716)",
+    ],
+    badge: "Completed Internship",
+    certificateId: "CTI/A1/C415716",
+    certificateImage: "/certificates/Cognifyz_Data_Engineering_Internship.pdf",
+    logos: ["/images/logos/cognifyz.jpg"],
+  },
+  {
     id: "yuvaintern-de",
     role: "Data Engineering Intern",
     organization: "YuvaIntern",

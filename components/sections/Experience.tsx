@@ -20,7 +20,7 @@ export default function Experience() {
         <SectionHeader
           label="Professional Experience"
           title="Internships &amp; Industry Training"
-          subtitle="Data engineering internship capstone and structured cloud &amp; AI programmes with YuvaIntern, Google Cloud, AICTE, and EduSkills."
+          subtitle="Data engineering internships and structured cloud &amp; AI programmes with Cognifyz, YuvaIntern, Google Cloud, AICTE, and EduSkills."
         />
 
         <div className="flex flex-col gap-6 mt-6">
