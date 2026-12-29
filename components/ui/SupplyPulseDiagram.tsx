@@ -123,7 +123,7 @@ export default function SupplyPulseDiagram() {
             Bronze Layer + S3
           </text>
           <text x="296" y="235" fill="#cbd5e1" fontSize="10.5" fontFamily="system-ui, sans-serif">
-            SHA-256 Archive (~6.2s)
+            Hive Parquet + SHA-256 manifests
           </text>
 
           <rect x="284" y="264" width="182" height="40" rx="8" fill="rgba(239,68,68,0.10)" stroke="rgba(239,68,68,0.35)" />
@@ -143,7 +143,7 @@ export default function SupplyPulseDiagram() {
 
           <rect x="532" y="124" width="197" height="86" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569" />
           <text x="544" y="146" fill="#f8fafc" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">
-            PySpark 3.5.5
+            PySpark Processing
           </text>
           <text x="544" y="165" fill="#cbd5e1" fontSize="10.5" fontFamily="system-ui, sans-serif">
             Checkpoint recovery &amp; dedup
@@ -152,12 +152,12 @@ export default function SupplyPulseDiagram() {
             Hub geospatial enrichment
           </text>
           <text x="544" y="198" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">
-            Idempotent PostgreSQL 16 upserts
+            Idempotent PostgreSQL upserts
           </text>
 
           <rect x="532" y="222" width="197" height="82" rx="8" fill="rgba(16,185,129,0.10)" stroke="rgba(16,185,129,0.4)" />
           <text x="544" y="244" fill="#6ee7b7" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">
-            Great Expectations 1.25.0
+            Great Expectations
           </text>
           <text x="544" y="263" fill="#cbd5e1" fontSize="10.5" fontFamily="system-ui, sans-serif">
             Blocking vs. Warning checks
@@ -178,18 +178,18 @@ export default function SupplyPulseDiagram() {
 
           <rect x="795" y="124" width="177" height="62" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569" />
           <text x="807" y="146" fill="#f8fafc" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">
-            PostgreSQL 16 Warehouse
+            PostgreSQL Warehouse
           </text>
           <text x="807" y="165" fill="#cbd5e1" fontSize="10.5" fontFamily="system-ui, sans-serif">
-            Star schema (Silver / Gold)
+            8-table Gold star schema
           </text>
 
           <rect x="795" y="198" width="177" height="106" rx="8" fill="rgba(234,179,8,0.09)" stroke="rgba(234,179,8,0.38)" />
           <text x="807" y="218" fill="#fde047" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">
-            dbt-core 1.12.8
+            dbt Core Transformations
           </text>
           <text x="807" y="236" fill="#cbd5e1" fontSize="10.5" fontFamily="system-ui, sans-serif">
-            102 passing builds/tests (0 warn)
+            Schema &amp; business tests
           </text>
           <text x="807" y="254" fill="#cbd5e1" fontSize="10.5" fontFamily="system-ui, sans-serif">
             0–100 explainable risk score
@@ -239,13 +239,13 @@ export default function SupplyPulseDiagram() {
           {/* ── ORCHESTRATION LAYER ── */}
           <rect x="32" y="346" width="1136" height="96" rx="12" fill="rgba(15,23,42,0.85)" stroke="#334155" strokeWidth="1.5" />
           <text x="52" y="374" fill="#f8fafc" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">
-            Workflow Orchestration — Apache Airflow 2.10.5
+            Workflow Orchestration — Apache Airflow (LocalExecutor)
           </text>
           <text x="52" y="396" fill="#cbd5e1" fontSize="11.5" fontFamily="system-ui, sans-serif">
-            • 7 DAGs running on LocalExecutor with retry callbacks &amp; single-slot Spark pool
+            • Coordinates DAG dependencies with failure callbacks &amp; single-slot Spark pool resource guarding
           </text>
           <text x="52" y="418" fill="#94a3b8" fontSize="11" fontFamily="system-ui, sans-serif">
-            • Coordinates Open-Meteo ingestion, Kafka/PySpark jobs, Great Expectations gates, dbt builds/tests, and S3 SHA-256 archiving (~1m 46s E2E AWS run)
+            • Sequences Open-Meteo ingestion, Kafka/PySpark jobs, Great Expectations gates, dbt builds, and S3 Parquet archiving
           </text>
 
           {/* Vertical connector lines from Airflow to stages */}
@@ -256,7 +256,7 @@ export default function SupplyPulseDiagram() {
           {/* ── AWS CLOUD INFRASTRUCTURE & CI ── */}
           <rect x="32" y="464" width="1136" height="164" rx="12" fill="rgba(15,23,42,0.75)" stroke="#334155" strokeWidth="1.5" strokeDasharray="6 4" />
           <text x="52" y="492" fill="#f8fafc" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">
-            AWS Cloud Infrastructure &amp; DevOps (100% Deployed on AWS · 2.2 / 7.6 GiB RAM)
+            AWS Cloud Infrastructure &amp; DevOps (Keyless Single-Node Deployment)
           </text>
 
           {/* Infra cards */}
@@ -271,7 +271,7 @@ export default function SupplyPulseDiagram() {
             PySpark, Airflow, Postgres &amp; Streamlit
           </text>
           <text x="68" y="588" fill="#94a3b8" fontSize="10" fontFamily="monospace">
-            2.2 / 7.6 GiB RAM footprint
+            8 GiB host · single-slot Spark pool
           </text>
 
           <rect x="330" y="510" width="256" height="96" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569" />
@@ -285,7 +285,7 @@ export default function SupplyPulseDiagram() {
             No long-lived static AWS keys
           </text>
           <text x="346" y="588" fill="#94a3b8" fontSize="10" fontFamily="monospace">
-            ~6.2s S3 SHA-256 Archive
+            Hive Parquet + SHA-256 manifests
           </text>
 
           <rect x="608" y="510" width="256" height="96" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569" />

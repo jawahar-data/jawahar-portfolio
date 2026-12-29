@@ -46,10 +46,9 @@ export const projects: Project[] = [
     shortDescription:
       "End-to-end Bronze/Silver/Gold (Medallion) platform detecting India/APAC automotive electronics supply-chain disruptions using live weather data and simulated operational telemetry, deployed 100% on AWS.",
     description: [
-      "Built an end-to-end Medallion (Bronze/Silver/Gold) pipeline across 10 India/APAC logistics hubs combining live Open-Meteo weather with deterministic simulated automotive-electronics events validated against 7 versioned JSON Schema contracts.",
-      "Implemented PySpark 3.5.5 processing with checkpoint recovery, hub geospatial enrichment, Dead-Letter Queue routing, and idempotent PostgreSQL 16 upserts — gated by Great Expectations 1.25.0 blocking vs. warning data-quality checks before publishing Gold data.",
-      "Modeled an 8-table Gold star schema and deterministic 0–100 explainable disruption-risk score in dbt (dbt-core 1.12.8) (102 passing builds/tests, 0 warnings), including a critical_supplier_escalation override so halted Tier-1 supplier hubs (e.g., Tokyo HUB-TYO) are never masked by composite-score dilution.",
-      "Orchestrated 7 Apache Airflow 2.10.5 DAGs (LocalExecutor, retry callbacks, single-slot Spark pool) and deployed keyless on AWS EC2 (m7i-flex.large) + a Hive-partitioned Parquet archive in S3 using an IAM Instance Role (IMDSv2 hop limit 2) verified by SHA-256 manifests, Caddy Let's Encrypt HTTPS, and a read-only Streamlit dashboard, backed by GitHub Actions CI.",
+      "Pairs live Open-Meteo weather with deterministic simulated automotive-electronics events validated against 7 versioned JSON Schema contracts—routing malformed events to a Kafka Dead-Letter Queue while PySpark checkpoint recovery and idempotent PostgreSQL upserts prevent duplicate state.",
+      "Great Expectations blocking vs. warning checks halt Gold publication on critical failures before dbt models an 8-table star schema and explainable 0–100 risk score, with a critical_supplier_escalation override ensuring halted Tier-1 hubs (e.g., Tokyo HUB-TYO) are never masked by composite-score dilution.",
+      "Orchestrated by Airflow (LocalExecutor, retry callbacks, single-slot Spark pool to fit 8 GiB RAM) and deployed keyless on AWS EC2 (m7i-flex.large) + Hive-partitioned S3 Parquet via an IAM Instance Role (IMDSv2 hop limit 2) with SHA-256 manifests, Caddy Let's Encrypt HTTPS, read-only Streamlit UI, and GitHub Actions CI.",
     ],
     metrics: [
       { value: "10", label: "India/APAC Hubs" },
@@ -184,7 +183,7 @@ export const projects: Project[] = [
   },
   {
     id: "kisan-sahayak",
-    title: "Kishan Sahayak: AI-Powered Agricultural Assistant",
+    title: "Kisan-Sahayak: AI-Powered Agricultural Assistant",
     tagline: "Multilingual AI assistant for crop disease diagnostics and real-time market price queries, built for rural farmers",
     organization: "Hackathon Project",
     period: "Dec 2025 – Jan 2026",

@@ -332,8 +332,8 @@ function SupplyPulseCard({ project }: { project: Project }) {
           </div>
         )}
 
-        {/* Key Highlights (4 concise bullets) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+        {/* Key Highlights (3 tight architecture & impact bullets) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
           {project.description.map((bullet, idx) => (
             <div
               key={idx}
@@ -449,38 +449,43 @@ function SupplyPulseCard({ project }: { project: Project }) {
           </div>
         </div>
 
-        {/* Action CTAs */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[var(--border)]">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 transition-opacity shadow-xs"
-            >
-              Live Demo ↗
-            </a>
-          )}
+        {/* Action CTAs + On-Demand EC2 Guard Note */}
+        <div className="flex flex-col gap-2.5 pt-4 border-t border-[var(--border)]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 transition-opacity shadow-xs"
+              >
+                Live Demo ↗
+              </a>
+            )}
 
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-medium text-xs border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors shadow-2xs"
-            >
-              <GitHubIcon size={13} />
-              GitHub Code ↗
-            </a>
-          )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-medium text-xs border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors shadow-2xs"
+              >
+                <GitHubIcon size={13} />
+                GitHub Code ↗
+              </a>
+            )}
 
-          <button
-            onClick={() => openModal("overview")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-medium text-xs border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            <Maximize2 size={12} />
-            Project Details &amp; Gallery
-          </button>
+            <button
+              onClick={() => openModal("screenshots")}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-medium text-xs border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <Images size={12} />
+              View All 5 Screenshots
+            </button>
+          </div>
+          <p className="text-[11px] text-[var(--text-muted)]">
+            Live EC2 demo runs on-demand to conserve AWS credits — full dashboard screenshots &amp; architecture diagram are always accessible above.
+          </p>
         </div>
       </div>
 

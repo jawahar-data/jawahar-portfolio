@@ -1,6 +1,6 @@
 export const profile = {
   name: "Jawahar.R",
-  headline: "Data Engineer in the Making",
+  headline: "Data Engineer · Streaming, Batch & Cloud Lakehouses",
   subheadline: "I build data systems that move, transform, and deliver — from raw ingestion to insight.",
   statusBadge: "Actively Seeking Data Engineering Internship",
   summary:
@@ -18,7 +18,7 @@ export const profile = {
     location: "Perambalur, Tamil Nadu",
     period: "2024 – 2028",
     cgpa: "8.5 (through 4th semester)",
-    focus: "Data Engineering / Data Analyst / Cloud Data Analyst",
+    focus: "Data Engineering · Cloud & Streaming Pipelines",
   },
   languages: [
     { language: "Tamil", level: "Native" },

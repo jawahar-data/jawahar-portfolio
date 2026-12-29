@@ -6,10 +6,10 @@ import { profile } from "@/data/profile";
 import Image from "next/image";
 
 const stats = [
-  { label: "Data Lake Scale", value: "99,440+", sub: "Olist Orders in AWS S3" },
-  { label: "Pipeline Quality", value: "34 / 34", sub: "Great Expectations Passed" },
-  { label: "End-to-End Speed", value: "< 2 min", sub: "Kafka to Neon Warehouse" },
-  { label: "NASA Space Apps", value: "FIRE-FUSE", sub: "H3 Spatiotemporal Method" },
+  { label: "dbt Builds & Tests", value: "102 / 102", sub: "0 Warnings · SupplyPulse" },
+  { label: "Keyless Cloud Deploy", value: "AWS EC2 + S3", sub: "IMDSv2 IAM + Caddy HTTPS" },
+  { label: "Athena Scan Reduction", value: "17.6 MB → <1 KB", sub: "99,441 Orders · FlowMatrix" },
+  { label: "NASA Space Apps 2026", value: "FIRE-FUSE", sub: "H3 Spatiotemporal Method" },
 ];
 
 export default function Hero() {
@@ -86,7 +86,7 @@ export default function Hero() {
           transition={{ duration: 0.45, delay: 0.25 }}
           className="text-xs sm:text-sm max-w-2xl text-balance leading-relaxed mb-8 text-[var(--text-muted)]"
         >
-          Specializing in end-to-end stream ingestion with <span className="font-semibold text-[var(--text-primary)]">Kafka</span>, distributed batch transformation with <span className="font-semibold text-[var(--text-primary)]">PySpark</span>, cloud lakehouse architectures with <span className="font-semibold text-[var(--text-primary)]">AWS S3 &amp; Athena</span>, and spatiotemporal analytics for satellite data.
+          Specializing in end-to-end streaming with <span className="font-semibold text-[var(--text-primary)]">Kafka</span>, distributed batch processing with <span className="font-semibold text-[var(--text-primary)]">PySpark &amp; dbt</span>, cloud lakehouses on <span className="font-semibold text-[var(--text-primary)]">AWS EC2, S3 &amp; Athena</span>, and spatiotemporal satellite analytics.
         </motion.p>
 
         {/* Action Buttons */}

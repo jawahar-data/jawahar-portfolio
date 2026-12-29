@@ -10,6 +10,9 @@ import SectionHeader from "@/components/ui/SectionHeader";
 export default function Experience() {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
+  const engineeringItems = experiences.filter((e) => e.type === "engineering");
+  const trainingItems = experiences.filter((e) => e.type === "training");
+
   return (
     <section
       id="experience"
@@ -19,15 +22,16 @@ export default function Experience() {
       <div className="container-xl">
         <SectionHeader
           label="Professional Experience"
-          title="Internships &amp; Industry Training"
-          subtitle="Data engineering internships and structured cloud &amp; AI programmes with Cognifyz, YuvaIntern, Google Cloud, AICTE, and EduSkills."
+          title="Internships &amp; Training"
+          subtitle="Production-style PySpark &amp; Airflow capstone internship alongside structured cloud &amp; data engineering training cohorts."
         />
 
+        {/* Primary Engineering Internship */}
         <div className="flex flex-col gap-6 mt-6">
-          {experiences.map((exp, i) => (
+          {engineeringItems.map((exp, i) => (
             <motion.div
               key={exp.id}
-              className="pro-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 items-start bg-[var(--bg-card)]"
+              className="pro-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 items-start bg-[var(--bg-card)] ring-1 ring-[var(--border-hover)]"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, margin: "-40px" }}
@@ -45,7 +49,7 @@ export default function Experience() {
                     </div>
                   ))
                 ) : (
-                  <div className="w-11 h-11 rounded-lg flex items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)]">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border)]">
                     <Briefcase size={18} />
                   </div>
                 )}
@@ -85,22 +89,20 @@ export default function Experience() {
                 </p>
 
                 {/* Highlights */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
-                  {exp.highlights.map((h, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
-                      <CheckCircle2 size={13} className="text-slate-600 dark:text-slate-400 shrink-0 mt-0.5" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
+                {exp.highlights.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                    {exp.highlights.map((h, hIdx) => (
+                      <div key={hIdx} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
+                        <CheckCircle2 size={13} className="text-slate-600 dark:text-slate-400 shrink-0 mt-0.5" />
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
-                {/* Footer with Credential ID / Source Code */}
+                {/* Footer */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] mt-auto">
-                  {exp.certificateId ? (
-                    <span className="text-xs font-mono text-[var(--text-muted)]">
-                      Credential ID: <span className="text-[var(--text-primary)] font-medium">{exp.certificateId}</span>
-                    </span>
-                  ) : exp.repoUrl ? (
+                  {exp.repoUrl ? (
                     <span className="text-xs font-mono text-[var(--text-muted)]">
                       Open Source Capstone Repository
                     </span>
@@ -118,22 +120,88 @@ export default function Experience() {
                         View Code
                       </a>
                     )}
-
-                    {exp.certificateImage && (
-                      <button
-                        onClick={() => setSelectedCert(exp.certificateImage!)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all cursor-pointer shadow-2xs"
-                      >
-                        <Award size={13} />
-                        View Certificate
-                      </button>
-                    )}
                   </div>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
+
+        {/* Structured Training Programs & Virtual Internships */}
+        {trainingItems.length > 0 && (
+          <div className="mt-10">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3.5">
+              Structured Training Programs &amp; Virtual Cohorts
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {trainingItems.map((item, i) => (
+                <motion.div
+                  key={item.id}
+                  className="pro-card p-5 flex flex-col justify-between bg-[var(--bg-card)]"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, margin: "-30px" }}
+                  transition={{ delay: i * 0.05, duration: 0.3 }}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-1.5">
+                        {item.logos?.map((logo, idx) => (
+                          <div
+                            key={idx}
+                            className="w-9 h-9 rounded-md bg-white flex items-center justify-center p-1 border border-[var(--border)] shadow-2xs"
+                          >
+                            <img src={logo} alt={`${item.organization} logo`} className="w-full h-full object-contain" />
+                          </div>
+                        ))}
+                      </div>
+                      <span className="text-[11px] font-mono text-[var(--text-muted)] text-right">
+                        {item.period}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                      <h4 className="font-bold text-sm text-[var(--text-primary)] leading-snug">
+                        {item.role}
+                      </h4>
+                      {item.badge && (
+                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-xs font-medium text-[var(--text-secondary)] mb-2">
+                      {item.organization}
+                    </p>
+
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[var(--border)] mt-auto flex items-center justify-between gap-2">
+                    {item.certificateId ? (
+                      <span className="text-[10px] font-mono text-[var(--text-muted)] truncate" title={item.certificateId}>
+                        ID: {item.certificateId}
+                      </span>
+                    ) : <span />}
+
+                    {item.certificateImage && (
+                      <button
+                        onClick={() => setSelectedCert(item.certificateImage!)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all cursor-pointer shrink-0"
+                      >
+                        <Award size={11} />
+                        Certificate
+                      </button>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Certificate Viewer Modal */}

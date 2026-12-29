@@ -1,23 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Award, ExternalLink, Calendar, Building2, CheckCircle2 } from "lucide-react";
+import { Award, ExternalLink, Calendar, Building2, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { certifications } from "@/data/certifications";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-const DISPLAY_IDS = [
+const TOP_IDS = [
   "cs50-python",
   "cs50-sql",
   "databricks-de",
   "google-cloud-da",
+  "aws-cloud-practitioner",
+  "nptel-computer-arch",
+];
+
+const MORE_IDS = [
   "ibm-python-de",
   "ibm-python-ds",
   "ibm-intro-de",
-  "aws-cloud-practitioner",
-  "nptel-computer-arch",
   "mongodb-basics",
-  "eduskills-da-internship",
-  "aiml-internship",
+  "topengineers-ds-python",
+  "coursera-excel",
 ];
 
 const issuerLogos: Record<string, string> = {
@@ -32,7 +36,10 @@ const issuerLogos: Record<string, string> = {
 };
 
 export default function Certifications() {
-  const displayed = DISPLAY_IDS
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleIds = showAll ? [...TOP_IDS, ...MORE_IDS] : TOP_IDS;
+  const displayed = visibleIds
     .map((id) => certifications.find((c) => c.id === id))
     .filter(Boolean) as typeof certifications;
 
@@ -46,7 +53,7 @@ export default function Certifications() {
         <SectionHeader
           label="Verified Credentials"
           title="Certifications &amp; Training"
-          subtitle="Rigorous coursework in database systems, Databricks, cloud analytics, and distributed data architectures."
+          subtitle="Curated core credentials across database systems, Python, Databricks, Google Cloud, AWS, and NPTEL."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-6">
@@ -60,7 +67,7 @@ export default function Certifications() {
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, margin: "-30px" }}
-                transition={{ delay: i * 0.03, duration: 0.25 }}
+                transition={{ delay: (i % 6) * 0.03, duration: 0.25 }}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2.5 mb-2.5">
@@ -114,6 +121,25 @@ export default function Certifications() {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-6 flex justify-center">
+          <button
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors cursor-pointer shadow-2xs"
+          >
+            {showAll ? (
+              <>
+                <ChevronUp size={14} />
+                Show less
+              </>
+            ) : (
+              <>
+                <ChevronDown size={14} />
+                Show {MORE_IDS.length} more
+              </>
+            )}
+          </button>
         </div>
       </div>
     </section>

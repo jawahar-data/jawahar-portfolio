@@ -12,10 +12,10 @@ export const achievements: Achievement[] = [
     id: "nasa-space-apps",
     icon: "rocket",
     title: "Participant, NASA Space Apps Challenge 2026 (Virudhunagar local event)",
-    category: "NASA Hackathon",
+    category: "Global Hackathon",
     date: "2026",
     description:
-      "Participant at the NASA Space Apps Challenge 2026 (Virudhunagar local event) in a team of 3. Built CELESTIAL X — spatiotemporal fire-event association method (FIRE-FUSE) grouping NASA FIRMS MODIS and VIIRS satellite hotspot detections into persistent events using H3 indexing and Haversine distance.",
+      "Built and demoed CELESTIAL X in a 3-person team during the Virudhunagar local event.",
   },
   {
     id: "ai-for-bharat",
@@ -24,24 +24,24 @@ export const achievements: Achievement[] = [
     category: "National Hackathon",
     date: "2026",
     description:
-      "Selected at the AI For Bharat Hackathon 2026 with Kisan-Sahayak — a multilingual NLP assistant providing rural farmers access to crop disease diagnostics and market prices in Tamil, Hindi, and English.",
+      "Selected to showcase Kisan-Sahayak for low-connectivity rural agricultural communities.",
   },
   {
     id: "college-expo",
     icon: "award",
     title: "College Project Expo Recognition",
-    category: "Technical Exhibition",
+    category: "Exhibition",
     date: "2026",
     description:
-      "Showcased the Live City Pulse ETL pipeline at the college project expo — automated pipeline ingesting weather and AQI data across five global cities into an interactive public dashboard.",
+      "Showcased the Weather ETL Dashboard (Live City Pulse) at the institutional engineering project expo.",
   },
   {
-    id: "google-cloud-cert",
-    icon: "cloud",
-    title: "Google Cloud Data Analytics — Grade O (Outstanding)",
-    category: "Cloud Certification",
+    id: "leetcode-milestone",
+    icon: "code",
+    title: "LeetCode Problem Solving — 130+ Solved (88% Acceptance)",
+    category: "Algorithms & SQL",
     date: "2026",
     description:
-      "Completed 8-week cloud data analytics programme under AICTE and EduSkills, supported by Google Cloud. Achieved Grade O (Outstanding, the programme's highest performance tier).",
+      "Consistent algorithmic and relational SQL practice in Python and MySQL (leetcode.com/u/kIIyfJWHR2).",
   },
 ];
