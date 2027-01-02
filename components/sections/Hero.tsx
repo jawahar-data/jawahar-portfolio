@@ -48,7 +48,7 @@ export default function Hero() {
           <div className="relative p-1.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] shadow-lg">
             <div className="relative w-full rounded-xl overflow-hidden bg-[var(--bg-surface)]">
               <Image
-                src="/images/profile-v6.webp"
+                src="/images/profile-v7.jpg"
                 alt={`${profile.name} — Data Engineer`}
                 width={1200}
                 height={1060}
